@@ -1,0 +1,58 @@
+/* Page Defaults */
+html, body {
+    font-family: 'Google Sans', Times, sans-serif;
+    background-color: #f4f4f4;
+    text-align: center;
+    padding: 0px;
+}
+
+header, .btn-group {
+    display: none;
+}
+
+#main-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+/* Grid sizing */
+.container {
+    display: grid;
+    height: 100vh;
+    grid-template-rows: auto 1fr auto;
+}
+
+/* Picture Dimensions */
+#pfp {
+    height: 400px;
+    width: 400px;
+}
+
+/* Element Styles */
+h1 {
+    font-size: 64px;
+    margin-bottom: 32px;
+    color: black;
+    background-color: lightseagreen;
+    text-underline-position: below;
+}
+
+h2 {
+    font-size: 32px;
+    color: #323232;
+    background-color: aquamarine;
+}
+
+p {
+    font-size: 24px;
+    color: #444;
+    padding: 0px;
+    display: block;
+}
+
+a {
+    font-size: 24px;
+    padding: 20px;
+}

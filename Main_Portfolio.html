@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Jack Simkin Portfolio</title>
+    
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- JQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    
+    <!-- Google Sans Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Main Stylesheet-->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <main>
+
+        <div class="container">
+            
+            <header id="me">
+                <h1>Jack Simkin</h1>  
+            </header>
+
+            <section id="main-content">
+                <div data-view="1">
+                    <img src="images/me.jpeg" alt="A picture of me on holiday" id="pfp">
+                </div>
+
+                <div data-view="2" hidden>
+                    <section id="aboutMe">
+                        <h2>About me:</h2>
+                        <p>This is for my 'portfolio project' assignment, so I wrote this simple page all by myself! (not including a few google searches to get me back on track) 
+                            I'm 20, I live in Swadlincote, have 2 pet dogs and I enjoy programming. I’ve always enjoyed solving logical problems and experimenting with code to understand how things work behind the scenes. 
+                            When I’m not programming, I like walking my dogs or watching TV shows and films to relax.            
+                        </p>
+                    </section>
+                </div>
+
+                <div data-view="3" hidden>
+                    <section id="contactMe">
+                        <h2>Contact Details:</h2>
+                        <p>Email: <a href="mailto:jack.simkin@phd-uk.com">Jack.Simkin@phd-uk.com</a></p>    
+                    </section>
+                </div>
+            </section>
+
+            <footer>
+                <div class="btn-group" role="group" aria-label="test">
+                    <button type="button" class="btn btn-info" data-target="1">1</button>
+                    <button type="button" class="btn btn-info" data-target="2">2</button>
+                    <button type="button" class="btn btn-info" data-target="3">3</button>
+                </div>
+            </footer>
+
+        </div>
+
+    </main>
+</body>
+
+<script>
+    // Animations on page load using jQuery
+    $( document ).ready(function() {
+        // Drop header from top
+        $( "#me" ).toggle( "drop", {direction: "up"}, 1500 );
+
+        // Fade buttons and main content in
+        $( "#main-content").css("opacity", 0); // Done like this so that photo is always in correct position
+        $( "#main-content").animate({ opacity: 1 }, 3800); // Otherwise snaps downwards in a jarring way
+        $( ".btn-group").fadeIn(2000); // This works as intended
+    });
+
+    // Initialise button panel
+    $(function () {
+        $("#pages").buttonset();
+    });
+
+    // Allows switching of main content on screen using jQuery
+    const buttons = document.querySelectorAll("footer button");
+    const views = document.querySelectorAll("#main-content > div");
+
+    buttons.forEach(button => {
+        button.addEventListener("click", () => {
+            const target = button.dataset.target;
+
+            views.forEach(view => {
+                view.hidden = view.dataset.view !== target;
+            });
+        });
+    });
+
+</script>
+
+</html>
